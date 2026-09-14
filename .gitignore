@@ -19,3 +19,10 @@ hs_err_pid*
 
 /bin/
 /target/
+
+# IDE and notebook artifacts
+.idea/
+.ipynb_checkpoints/
+
+# Prolog dribble/log output
+dribble.txt
