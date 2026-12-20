@@ -95,6 +95,15 @@ public class LearnBoostedRDN {
         loadExternalWeightsIfPresent();
      }
     
+    /**
+     * Key under which a literal's weight is stored and looked up: the literal without
+     * whitespace or a final period, so "p(a, b)." in the file matches the example p(a,b).
+     */
+    private static String normalizeWeightKey(String literal) {
+        String key = literal.replaceAll("\\s+", "");
+        return key.endsWith(".") ? key.substring(0, key.length() - 1) : key;
+    }
+
     private void loadExternalWeightsIfPresent() {
         String wf = cmdArgs.getWeightsFile();
         if (wf == null) {
@@ -110,12 +119,13 @@ public class LearnBoostedRDN {
             while ((line = br.readLine()) != null) {
                 line = line.trim();
                 if (line.isEmpty() || line.startsWith("#")) continue;
-                int idx = line.lastIndexOf(' ');
+                // The weight is the last field, after a space or a tab.
+                int idx = Math.max(line.lastIndexOf(' '), line.lastIndexOf('\t'));
                 if (idx <= 0) {
                     Utils.printlnErr("Malformed weights line (skipping): " + line);
                     continue;
                 }
-                String lit = line.substring(0, idx).trim();
+                String lit = normalizeWeightKey(line.substring(0, idx));
                 String wstr = line.substring(idx + 1).trim();
                 try {
                     double w = Double.parseDouble(wstr);
@@ -1274,7 +1284,7 @@ public class LearnBoostedRDN {
 
         for (RegressionRDNExample eg : examples) {
             // Obter a representação em string do exemplo (literalmente)
-            String exampleKey = eg.toPrettyString();
+            String exampleKey = normalizeWeightKey(eg.toString());
             
             Double weight = externalWeights.get(exampleKey);
             
