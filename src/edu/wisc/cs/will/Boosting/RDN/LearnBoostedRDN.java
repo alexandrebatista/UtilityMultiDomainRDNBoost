@@ -193,6 +193,7 @@ public class LearnBoostedRDN {
         if (rdn.getNumTrees() == 0) {
             rdn.setTargetPredicate(pred);
             rdn.setTreePrefix(pred + (cmdArgs.getModelFileVal() == null ? "" : "_" + cmdArgs.getModelFileVal()));
+            rdn.setLog_prior(cmdArgs.getLogPriorVal());
             if (learnSingleTheory) {
                 rdn.setHasSingleTheory(true);
                 rdn.setSetup(setup);

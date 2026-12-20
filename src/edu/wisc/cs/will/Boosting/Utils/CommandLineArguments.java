@@ -283,6 +283,15 @@ public class CommandLineArguments {
     public static final String disableLimiters = "disableLimiters";
     private boolean limitersDisabled = false;
 
+    // Initial log-odds of every example (psi_0). -0.69 is what Silva (2026) used;
+    // Pereira (2024) and BoostSRL used -1.8.
+    private static final String logPrior = "logPrior";
+    private double logPriorVal = -0.69;
+
+    // Seed of the random number generator. Null seeds from the clock, so runs differ.
+    private static final String seed = "seed";
+    private Long seedVal = null;
+
     // NEW: flag para arquivo de pesos das amostras
     public static final String weightsFlag = "weights";
     private String weightsFileVal = null;
@@ -981,6 +990,14 @@ public class CommandLineArguments {
             }
             if (argMatches(args[i], rdnVersion)) {
                 rdnVersionVal=args[++i];
+                continue;
+            }
+            if (argMatches(args[i], logPrior)) {
+                logPriorVal=Double.parseDouble(args[++i]);
+                continue;
+            }
+            if (argMatches(args[i], seed)) {
+                seedVal=Long.parseLong(args[++i]);
                 continue;
             }
 
@@ -2026,6 +2043,14 @@ public class CommandLineArguments {
 
     public void setMaxTreeDepthInLiteralsVal(int literalsVal) {
         maxTreeDepthInLiteralsVal = literalsVal;
+    }
+
+    public double getLogPriorVal() {
+        return logPriorVal;
+    }
+
+    public Long getSeedVal() {
+        return seedVal;
     }
 
     public String getRdnVersionVal() {

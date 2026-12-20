@@ -128,8 +128,9 @@ public final class WILLSetup {
 		
 		Utils.Verbosity defaultVerbosity = (Utils.isDevelopmentRun() ? Utils.Verbosity.Developer : Utils.Verbosity.Medium);
 
-	//	Utils.seedRandom(12345); // Use this if we want to repeat runs exactly.
-		Utils.seedRandom(System.currentTimeMillis() % 100000); // Only use the last few digits (though probably doesn't matter).  JWS
+		// -seed <n> repeats runs exactly; without it, seed from the clock.
+		Long seed = args.getSeedVal();
+		Utils.seedRandom(seed != null ? seed : System.currentTimeMillis() % 100000); // Only use the last few digits (though probably doesn't matter).  JWS
 		Utils.setVerbosity(defaultVerbosity);
 
 		File dir = new CondorFile(directory);
